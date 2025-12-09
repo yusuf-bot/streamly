@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse - StreamFlix</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">StreamFlix</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/browse">Browse</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search..." autofocus>
+        </div>
+    </header>
+
+    <div class="player-container">
+        <div class="player-wrapper">
+            <h1 style="font-size: 48px; margin-bottom: 30px;">Browse</h1>
+            
+            <div class="content-row" id="searchResultsSection" style="display: none;">
+                <h2>Search Results</h2>
+                <div class="content-grid" id="searchResults"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Action</h2>
+                <div class="content-grid" id="actionGrid"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Comedy</h2>
+                <div class="content-grid" id="comedyGrid"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Drama</h2>
+                <div class="content-grid" id="dramaGrid"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Thriller</h2>
+                <div class="content-grid" id="thrillerGrid"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Sci-Fi</h2>
+                <div class="content-grid" id="scifiGrid"></div>
+            </div>
+
+            <div class="content-row">
+                <h2>Horror</h2>
+                <div class="content-grid" id="horrorGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Load genres
+        loadGenre('action', 'actionGrid');
+        loadGenre('comedy', 'comedyGrid');
+        loadGenre('drama', 'dramaGrid');
+        loadGenre('thriller', 'thrillerGrid');
+        loadGenre('sci-fi', 'scifiGrid');
+        loadGenre('horror', 'horrorGrid');
+
+        // Check for search query in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('search');
+        if (searchQuery) {
+            document.getElementById('searchInput').value = searchQuery;
+            performSearch(searchQuery);
+        }
+
+        // Search functionality
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            
+            if (query.length < 2) {
+                document.getElementById('searchResultsSection').style.display = 'none';
+                return;
+            }
+            
+            searchTimeout = setTimeout(() => {
+                performSearch(query);
+            }, 500);
+        });
+
+        async function performSearch(query) {
+            const results = await searchContentAPI(query);
+            document.getElementById('searchResultsSection').style.display = 'block';
+            renderContent(results, 'searchResults');
+        }
+    </script>
+</body>
+</html>

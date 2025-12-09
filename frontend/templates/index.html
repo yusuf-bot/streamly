@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Watch Unlimited Movies & TV Shows</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">StreamFlix</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/browse">Browse</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search...">
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Unlimited movies, TV shows, and more</h1>
+            <p>Watch anywhere. Stream or download anytime.</p>
+            <div class="hero-buttons">
+                <a href="/browse" class="btn btn-primary">Browse Content</a>
+                <a href="#trending" class="btn btn-secondary">What's Trending</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="trending" class="content-row">
+        <h2>Trending Now</h2>
+        <div class="content-grid" id="trendingGrid"></div>
+    </div>
+
+    <div class="content-row">
+        <h2>Action</h2>
+        <div class="content-grid" id="actionGrid"></div>
+    </div>
+
+    <div class="content-row">
+        <h2>Drama</h2>
+        <div class="content-grid" id="dramaGrid"></div>
+    </div>
+
+    <div class="content-row">
+        <h2>Comedy</h2>
+        <div class="content-grid" id="comedyGrid"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Load trending on page load
+        loadTrending();
+        loadGenre('action', 'actionGrid');
+        loadGenre('drama', 'dramaGrid');
+        loadGenre('comedy', 'comedyGrid');
+
+        // Search functionality
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            
+            if (query.length < 2) return;
+            
+            searchTimeout = setTimeout(() => {
+                searchContent(query);
+            }, 500);
+        });
+
+        function searchContent(query) {
+            window.location.href = `/browse?search=${encodeURIComponent(query)}`;
+        }
+    </script>
+</body>
+</html>
